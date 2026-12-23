@@ -64,7 +64,8 @@ test('user can delete their account', function () {
         ->assertRedirect('/');
 
     $this->assertGuest();
-    $this->assertNull($user->fresh());
+    // Accounts are soft-deleted so a Super Admin can restore them from Trash.
+    $this->assertSoftDeleted($user);
 });
 
 test('correct password must be provided to delete account', function () {

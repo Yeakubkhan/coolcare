@@ -12,13 +12,12 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
-
-
-    //Profile page Show
+    // Profile page Show
     public function index()
     {
         return view('profile.profile');
     }
+
     /**
      * Display the user's profile form.
      */
@@ -42,7 +41,7 @@ class ProfileController extends Controller
 
         $request->user()->save();
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return Redirect::route('profile')->with('status', 'profile-updated');
     }
 
     /**
@@ -66,29 +65,28 @@ class ProfileController extends Controller
         return Redirect::to('/');
     }
 
-    //Image Upload
-    public function Photo(Request $request)
-{
-    $request->validate([
-        'photo' => 'required|image|mimes:jpeg,png,jpg,webp|max:10240',
-    ]);
+    // Image Upload
+    public function photo(Request $request)
+    {
+        $request->validate([
+            'photo' => 'required|image|mimes:jpeg,png,jpg,webp|max:10240',
+        ]);
 
-    $user = $request->user();
+        $user = $request->user();
 
-    // Delete the old profile photo if it exists
-    if ($user->profile_photo_url) {
-        Storage::disk('public')->delete($user->profile_photo_url);
+        // Delete the old profile photo if it exists
+        if ($user->profile_photo_url) {
+            Storage::disk('public')->delete($user->profile_photo_url);
+        }
+
+        // Store the new photo in storage/app/public/profile-photos
+        $path = $request->file('photo')->store('profile-photos', 'public');
+
+        // Save the path to the database
+        $user->update([
+            'profile_photo_url' => $path,
+        ]);
+
+        return back()->with('status', 'profile-photo-updated');
     }
-
-    // Store the new photo in storage/app/public/profile-photos
-    $path = $request->file('photo')->store('profile-photos', 'public');
-
-    // Save the path to the database
-    $user->update([
-        'profile_photo_url' => $path,
-    ]);
-
-
-    return back()->with('status', 'profile-photo-updated');
-}
 }

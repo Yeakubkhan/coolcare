@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -12,14 +13,9 @@ use Illuminate\Support\Str;
  */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
     protected static ?string $password;
 
     /**
-     * Define the model's default state.
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
@@ -33,13 +29,42 @@ class UserFactory extends Factory
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
     public function unverified(): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'email_verified_at' => null,
         ]);
+    }
+
+    public function withRole(int $roleId): static
+    {
+        Role::query()->updateOrCreate(
+            ['role_id' => $roleId],
+            ['role_name' => Role::NAMES[$roleId]]
+        );
+
+        return $this->state(fn (array $attributes): array => [
+            'u_role' => $roleId,
+        ]);
+    }
+
+    public function superAdmin(): static
+    {
+        return $this->withRole(Role::SUPER_ADMIN);
+    }
+
+    public function admin(): static
+    {
+        return $this->withRole(Role::ADMIN);
+    }
+
+    public function staff(): static
+    {
+        return $this->withRole(Role::STAFF);
+    }
+
+    public function technician(): static
+    {
+        return $this->withRole(Role::TECHNICIAN);
     }
 }
