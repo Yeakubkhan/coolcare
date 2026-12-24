@@ -24,7 +24,7 @@ from the Users page. Login works at `/` and `/login`.
 
 ## Setup
 
-Requirements: PHP 8.3+, Composer, Node.js 20+.
+Requirements: PHP 8.4.1+, Composer, Node.js 20+.
 
 ```bash
 composer install
