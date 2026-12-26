@@ -25,4 +25,4 @@ RUN composer dump-autoload --optimize \
 ENV APP_ENV=production APP_DEBUG=false DB_CONNECTION=sqlite \
     SESSION_DRIVER=file CACHE_STORE=file QUEUE_CONNECTION=sync LOG_CHANNEL=stderr
 EXPOSE 10000
-CMD ["sh", "-c", "php artisan key:generate --force --no-interaction && php artisan migrate:fresh --seed --force && php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"]
+CMD ["sh", "-c", "[ -f .env ] || cp .env.example .env; php artisan key:generate --force --no-interaction && php artisan migrate:fresh --seed --force && php artisan serve --host=0.0.0.0 --port=${PORT:-10000}"]

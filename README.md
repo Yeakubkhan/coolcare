@@ -41,6 +41,11 @@ Then open http://localhost:8000
 
 For frontend development with hot reload: `npm run dev` (in a second terminal).
 
+## Live demo
+
+**https://coolcare-demo.onrender.com** — free hosting, so the first load after
+inactivity can take about a minute to wake up. Demo data resets on restart.
+
 ## Demo logins (after `migrate --seed`)
 
 All demo accounts use the password **`password`**:
